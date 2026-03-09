@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazwa Warsztatu</title>
+
+<style>
+html{
+  scroll-behavior:smooth;
+}
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#1a1a1a;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(30,30,30,0.95);
+  padding:15px 0;
+  z-index:1000;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin:0;
+  padding:0;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav a.active{
+  color:#ff2e2e;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background-image:url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  animation:fadeInHero 1.5s;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero h1,
+.hero p,
+.hero button{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:50px;
+  margin-bottom:10px;
+  color:#ff2e2e;
+}
+
+.hero p{
+  font-size:22px;
+  color:#fff;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 28px;
+  font-size:16px;
+  border:none;
+  border-radius:6px;
+  background:#ff2e2e;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+  max-width:900px;
+  margin:auto;
+  padding:80px 20px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:40px;
+  color:#ff2e2e;
+}
+
+/* SERVICES */
+.services, .contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.service, .contact-item{
+  background:#2c2c2c;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  text-align:center;
+  font-size:18px;
+  transition:all 0.5s ease;
+}
+
+.service.scroll-animate, .contact-item.scroll-animate{
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow:0 10px 25px rgba(255,46,46,0.5);
+}
+
+.contact-item:hover{
+  transform: scale(1.05);
+  box-shadow:0 10px 25px rgba(255,46,46,0.7);
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+
+/* HERO ANIMATION */
+@keyframes fadeInHero{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#home" class="nav-link">Strona główna</a></li>
+<li><a href="#services" class="nav-link">Usługi</a></li>
+<li><a href="#contact" class="nav-link">Kontakt</a></li>
+</ul>
+</nav>
+
+<div class="hero" id="home">
+<h1>Nazwa Warsztatu</h1>
+<p>Naprawa starszych samochodów</p>
+<button>Zadzwoń</button>
+</div>
+
+<section id="services">
+<h2>Usługi</h2>
+<div class="services">
+<div class="service">🔧 Naprawa silników</div>
+<div class="service">🛢 Wymiana oleju</div>
+<div class="service">🔩 Zawieszenie</div>
+<div class="service">🧰 Mechanika klasyczna</div>
+<div class="service">🚗 Naprawa starszych aut</div>
+<div class="service">⚙️ Diagnostyka mechaniczna</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Kontakt</h2>
+<div class="contact">
+<div class="contact-item">
+<b>Telefon:</b><br>Telefon
+</div>
+<div class="contact-item">
+<b>Adres:</b><br>Adres
+</div>
+<div class="contact-item">
+<b>Godziny:</b><br>Pon–Pt: 8:00 – 17:00<br>Sobota: 9:00 – 13:00<br>Niedziela: zamknięte
+</div>
+<div class="contact-item">
+<b>Email:</b><br>email@przyklad.pl
+</div>
+</div>
+</section>
+
+<footer>
+© Nazwa Warsztatu
+</footer>
+
+<script>
+const scrollItemsServices = document.querySelectorAll('.service');
+const scrollItemsContact = document.querySelectorAll('.contact-item');
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', ()=>{
+
+  const triggerBottom = window.innerHeight / 5 * 4;
+
+  // animacja usług
+  scrollItemsServices.forEach(item=>{
+    const top = item.getBoundingClientRect().top;
+    if(top < triggerBottom && top > 0){
+      item.classList.add('scroll-animate');
+    } else {
+      item.classList.remove('scroll-animate');
+    }
+  });
+
+  // animacja kontaktu
+  scrollItemsContact.forEach(item=>{
+    const top = item.getBoundingClientRect().top;
+    if(top < triggerBottom && top > 0){
+      item.classList.add('scroll-animate');
+    } else {
+      item.classList.remove('scroll-animate');
+    }
+  });
+
+  // podświetlanie menu - tylko jedna sekcja
+  sections.forEach((section, index)=>{
+    const top = section.getBoundingClientRect().top;
+    const bottom = section.getBoundingClientRect().bottom;
+    if(top <= window.innerHeight/2 && bottom >= window.innerHeight/2){
+      navLinks.forEach(link=>link.classList.remove('active'));
+      navLinks[index].classList.add('active');
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
